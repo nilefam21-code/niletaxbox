@@ -1,5 +1,45 @@
 <!doctype html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>NileTaxBox - نموذج أولي TAX-02 (غير رسمي)</title>
-<link rel="stylesheet" href="app.css"></head>
-<body><div id="root"></div><script src="app.v17.js"></script></body></html>
+<link rel="stylesheet" href="app.css">
+<style>
+#ntb-boot{font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:#f0e6d2;color:#3a2e20;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;box-sizing:border-box;text-align:center}
+#ntb-boot .c{background:#fbf6ea;border:1px solid #d9c9a3;border-top:5px solid #f2b705;border-radius:14px;padding:22px 18px;max-width:380px;width:100%}
+#ntb-boot h1{font-size:20px;margin:0 0 6px;color:#14543a}
+#ntb-boot p{margin:6px 0;line-height:1.8;font-size:16px}
+#ntb-boot .bar{height:10px;background:#e6d9b8;border-radius:6px;overflow:hidden;margin:14px 0 6px}
+#ntb-boot .bar i{display:block;height:100%;width:3%;background:#1f6b45;transition:width .3s}
+#ntb-boot button{background:#1f6b45;color:#fff;border:0;border-radius:10px;padding:12px 22px;font-size:17px;margin-top:10px;font-family:inherit}
+#ntb-boot .err{display:none;color:#8a2d12}
+</style></head>
+<body><div id="root"><div id="ntb-boot"><div class="c">
+<h1>NileTaxBox | ميتش</h1>
+<p id="b-msg">جاري التحميل... قد يستغرق ثواني</p>
+<div class="bar"><i id="b-bar"></i></div>
+<p id="b-pct" style="font-size:14px;color:#6b5a3c">٠٪</p>
+<p class="err" id="b-err"></p>
+<button id="b-retry" style="display:none" onclick="location.reload()">إعادة المحاولة</button>
+<p style="font-size:13px;color:#6b5a3c">نموذج أولي غير رسمي. إن طال الانتظار فتأكد من الإنترنت أو افتح الرابط في متصفح الهاتف (Safari أو Chrome).</p>
+</div></div></div>
+<noscript><p style="padding:20px;text-align:center">يحتاج هذا النموذج إلى تفعيل JavaScript.</p></noscript>
+<script>
+(function(){
+var SRC='app.v18.js',TOTAL=5360602,done=false;
+var $=function(i){return document.getElementById(i)};
+function ar(n){return String(n).replace(/\d/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]})}
+function fail(t){if(done)return;var e=$('b-err');if(!e)return;e.style.display='block';e.textContent=t;$('b-retry').style.display='inline-block';$('b-msg').textContent='تعذّر فتح التطبيق'}
+function pct(p){p=Math.min(99,Math.max(1,p));var b=$('b-bar');if(b)b.style.width=p+'%';var t=$('b-pct');if(t)t.textContent=ar(Math.round(p))+'٪'}
+window.addEventListener('error',function(e){if(!done&&e&&e.message&&!/ResizeObserver/.test(e.message))fail('خطأ في المتصفح: '+String(e.message).slice(0,120)+'. جرّب متصفحًا أحدث.')});
+var slow=setTimeout(function(){if(!done){var m=$('b-msg');if(m)m.textContent='ما زال التحميل جاريًا... الاتصال بطيء. انتظر قليلًا أو أعد المحاولة.';$('b-retry').style.display='inline-block'}},20000);
+function addScript(){var s=document.createElement('script');s.src=SRC;s.onload=function(){done=true;clearTimeout(slow)};s.onerror=function(){fail('لم يُحمَّل ملف التطبيق. تحقق من الإنترنت ثم أعد المحاولة.')};document.body.appendChild(s)}
+try{
+ if(window.fetch&&window.ReadableStream){
+  fetch(SRC).then(function(r){
+   if(!r.ok)throw new Error('http '+r.status);
+   var rd=r.body.getReader(),n=0;
+   (function pump(){return rd.read().then(function(x){if(x.done){pct(99);addScript();return}n+=x.value.length;pct(n/TOTAL*98);return pump()})})();
+  }).catch(function(){addScript()});
+ }else addScript();
+}catch(e){addScript()}
+})();
+</script></body></html>
