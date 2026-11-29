@@ -24,7 +24,7 @@
 <noscript><p style="padding:20px;text-align:center">يحتاج هذا النموذج إلى تفعيل JavaScript.</p></noscript>
 <script>
 (function(){
-var SRC='app.v18.js',TOTAL=5360602,done=false;
+var SRC=/[?&]exp=1/.test(location.search)?'app.v19.js':'app.v18.js',TOTAL=/[?&]exp=1/.test(location.search)?2456502:5360602,done=false;
 var $=function(i){return document.getElementById(i)};
 function ar(n){return String(n).replace(/\d/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]})}
 function fail(t){if(done)return;var e=$('b-err');if(!e)return;e.style.display='block';e.textContent=t;$('b-retry').style.display='inline-block';$('b-msg').textContent='تعذّر فتح التطبيق'}
